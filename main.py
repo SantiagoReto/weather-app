@@ -7,6 +7,10 @@ from PyQt5.QtWidgets import QApplication, QWidget, QLabel, QPushButton, QLineEdi
 from PyQt5.QtCore import Qt
 from PyQt5.QtGui import QIcon
 from dotenv import load_dotenv
+from pathlib import Path
+
+# Paths
+PROJECT_ROOT = Path(__file__).resolve().parent
 
 load_dotenv()
 
@@ -25,7 +29,7 @@ class weatherApp(QWidget):
     def initUI(self):
         self.setWindowTitle("Weather App")
         self.setGeometry(700, 300, 300, 100)
-        self.setWindowIcon(QIcon("C:/Users/User/Desktop/learn-python/projects/weatherApp/weather-app-icon.png"))
+        self.setWindowIcon(QIcon(str(PROJECT_ROOT / "weather-app-icon.png")))
         
         vbox = QVBoxLayout()
 
